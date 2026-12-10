@@ -9,7 +9,7 @@ class OpenAIQuerier:
     def analyse_pic(self, url: str) -> int:
         response = client.responses.create(
             model=config.settings["openAI"]["model"],
-            reasoning_effort="low",
+            reasoning={"effort": config.settings["openAI"]["effort"]},
             input=[{
                 "role": "user",
                 "content": [
